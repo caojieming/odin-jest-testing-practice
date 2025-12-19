@@ -80,7 +80,6 @@ export function caesarCipher(str, shift) {
 
     return out.join('');
 }
-
 function shiftedList(arr, shift) {
     const out = arr.slice();
     // Repeat moving first item to end of list "shift" # of times
@@ -90,5 +89,15 @@ function shiftedList(arr, shift) {
         // adds item to right of list
         out.push(first);
     }
+    return out;
+}
+
+export function analyzeArray(arr) {
+    const out = {
+        average: arr.reduce((a,b) => a + b) / arr.length,
+        min: Math.min(...arr),
+        max: Math.max(...arr),
+        length: arr.length,
+    };
     return out;
 }

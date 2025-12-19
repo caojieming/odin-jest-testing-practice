@@ -1,4 +1,4 @@
-import { caesarCipher, Calculator, capitalize, reverseString } from '../models/model.js';
+import { analyzeArray, caesarCipher, Calculator, capitalize, reverseString } from '../models/model.js';
 
 
 
@@ -66,4 +66,14 @@ test(`shift "Hello, World!" 3 times, to "Khoor, Zruog!"`, () => {
 
 test(`shift "" 3 times, to ""`, () => {
     expect(caesarCipher('', 3)).toBe('');
+});
+
+
+
+test(`analyzeArray([1,8,3,4,2,6]) -> { average: 4, min: 1, max: 8, length: 6 }`, () => {
+    const object = analyzeArray([1,8,3,4,2,6]);
+    const expected = { average: 4, min: 1, max: 8, length: 6 };
+    // do not use toBe to compare complex data (arrays, objects, etc.)
+    // use toEqual or toStrictEqual instead
+    expect(object).toEqual(expected);
 });
